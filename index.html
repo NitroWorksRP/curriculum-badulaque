@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículum Badulaque Groove</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.3), 0 0 80px rgba(255, 0, 100, 0.2);
+            overflow: hidden;
+            border: 2px solid #ff0040;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff0040 0%, #ff1744 50%, #ff0066 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 30px rgba(255, 0, 64, 0.5);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff0040, 0 0 20px #ff0040;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff0040, 0 0 40px #ff0040;
+            }
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #0066ff 0%, #ff0040 50%, #0066ff 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(0, 102, 255, 0.4), 0 0 20px rgba(255, 0, 64, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 1px solid #ff0066;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .subsection {
+            margin-bottom: 30px;
+        }
+
+        .subsection-title {
+            color: #ff0040;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ff0040;
+            text-shadow: 0 0 5px rgba(255, 0, 64, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #e0e0ff;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff0040;
+            border-radius: 8px;
+            font-size: 1em;
+            background: #2a2a2a;
+            color: #fff;
+            transition: all 0.3s;
+            box-shadow: 0 0 5px rgba(255, 0, 64, 0.3);
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #0066ff;
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.6), 0 0 25px rgba(255, 0, 64, 0.4);
+            background: #333;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select option {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .question-box {
+            background: #252525;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #0066ff;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.3);
+        }
+
+        .question-box label {
+            color: #cce0ff;
+        }
+
+        .case-box {
+            background: #2a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff1744;
+            box-shadow: 0 0 15px rgba(255, 23, 68, 0.3);
+        }
+
+        .case-title {
+            color: #ff0040;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(255, 0, 64, 0.5);
+        }
+
+        .case-box p {
+            color: #e0e0ff;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #c41e3a 0%, #ff0040 50%, #ff1744 100%);
+            color: white;
+            padding: 15px 40px;
+            border: 2px solid #ff0066;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.5), 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.8), 0 0 50px rgba(255, 23, 68, 0.5), 0 7px 20px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, #ff0040 0%, #ff1744 50%, #ff0066 100%);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .info-note {
+            background: #1a1a2a;
+            padding: 15px;
+            border-radius: 8px;
+            color: #cce0ff;
+            margin-bottom: 20px;
+            border-left: 4px solid #0066ff;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.3);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff0040, #ff1744);
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(255, 0, 64, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff1744, #ff0066);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛒 CURRÍCULUM BADULAQUE GROOVE</h1>
+            <p>Completa todos los campos con información detallada</p>
+        </div>
+
+        <div class="content">
+            <form id="curriculumForm">
+                <!-- INFORMACIÓN IC -->
+                <div class="section">
+                    <div class="section-title">📋 INFORMACIÓN IC (In Character)</div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Datos Personales</div>
+                        
+                        <div class="form-group">
+                            <label>Nombre completo:</label>
+                            <input type="text" name="nombre_completo" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Edad:</label>
+                            <input type="number" name="edad" min="18" max="99" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Teléfono de contacto:</label>
+                            <input type="text" name="telefono" placeholder="Ej: 555-1234" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Rango al que opositas:</label>
+                            <select name="rango" required>
+                                <option value="">Selecciona un rango...</option>
+                                <option value="tendero">Tendero</option>
+                                <option value="seguridad">Seguridad</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Motivación y Experiencia</div>
+                        
+                        <div class="question-box">
+                            <label>1. ¿Por qué quieres trabajar en Badulaque Groove y qué te motiva a formar parte de nuestro equipo?</label>
+                            <textarea name="pregunta_1" required></textarea>
+                        </div>
+
+                        <div class="question-box">
+                            <label>2. ¿Qué experiencia previa tienes en atención al cliente o trabajo en equipo? Describe situaciones relevantes.</label>
+                            <textarea name="pregunta_2" required></textarea>
+                        </div>
+
+                        <div class="question-box">
+                            <label>3. ¿Cómo manejarías una situación de conflicto con un cliente o compañero de trabajo?</label>
+                            <textarea name="pregunta_3" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Casos Prácticos - TENDEROS</div>
+                        <div class="info-note">
+                            Responde solo si aplicas al puesto de Tendero
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Caso 1: Cliente Insatisfecho</div>
+                            <p>Un cliente entra enfadado porque el producto que compró hace unos días está defectuoso. Está alzando la voz y otros clientes están observando. ¿Cómo actúas?</p>
+                            <textarea name="caso_tendero_1"></textarea>
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Caso 2: Robo en la Tienda</div>
+                            <p>Mientras atiendes a un cliente, observas por el rabillo del ojo a otra persona que parece estar guardándose productos en sus bolsillos. ¿Qué haces?</p>
+                            <textarea name="caso_tendero_2"></textarea>
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Caso 3: Gestión de Inventario</div>
+                            <p>Es viernes por la tarde y te das cuenta de que uno de los productos más vendidos se está agotando. El proveedor no puede traer más hasta el lunes. ¿Cómo gestionas la situación?</p>
+                            <textarea name="caso_tendero_3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="subsection-title">Casos Prácticos - SEGURIDAD</div>
+                        <div class="info-note">
+                            Responde solo si aplicas al puesto de Seguridad
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Caso 1: Altercado entre Clientes</div>
+                            <p>Dos clientes comienzan una discusión acalorada en el interior de la tienda que está escalando a empujones. Hay más personas alrededor. ¿Cuál es tu protocolo de actuación?</p>
+                            <textarea name="caso_seguridad_1"></textarea>
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Caso 2: Persona Sospechosa</div>
+                            <p>Detectas a alguien merodeando por el exterior de la tienda durante tu turno. Ha pasado varias veces y está observando el interior sin entrar. ¿Qué medidas tomas?</p>
+                            <textarea name="caso_seguridad_2"></textarea>
+                        </div>
+
+                        <div class="case-box">
+                            <div class="case-title">Caso 3: Emergencia Médica</div>
+                            <p>Un cliente se desmaya dentro del establecimiento. Hay gente alrededor alarmada. ¿Cómo actúas en esta situación de emergencia?</p>
+                            <textarea name="caso_seguridad_3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFORMACIÓN OOC -->
+                <div class="section">
+                    <div class="section-title">🎮 INFORMACIÓN OOC (Out of Character)</div>
+
+                    <div class="form-group">
+                        <label>Nombre de Discord:</label>
+                        <input type="text" name="discord" placeholder="Usuario#1234" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Edad real:</label>
+                        <input type="number" name="edad_real" min="16" max="99" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nacionalidad:</label>
+                        <input type="text" name="nacionalidad" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tiempo en el servidor:</label>
+                        <input type="text" name="tiempo_servidor" placeholder="Ej: 3 meses, 1 año..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>¿Cuántas horas puedes dedicar por semana y qué días tienes libres?</label>
+                        <textarea name="disponibilidad" placeholder="Ejemplo: Puedo dedicar unas 15-20 horas semanales. Principalmente disponible los fines de semana y martes/jueves por la tarde." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de solicitud:</label>
+                        <input type="date" name="fecha_solicitud" required>
+                    </div>
+                </div>
+
+                <button type="submit">📤 Enviar Currículum</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Establecer fecha actual automáticamente
+        document.querySelector('input[name="fecha_solicitud"]').valueAsDate = new Date();
+
+        // Webhook de Discord
+        const WEBHOOK_URL = 'https://discord.com/api/webhooks/1434200083053805698/7O9IDpfClC535bUFOagvpeP401J9O8__1d5JW6mfV5Bn35dK8baALa_LG0uxLBPiqNGY';
+
+        // Manejar envío del formulario
+        document.getElementById('curriculumForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Determinar el rango
+            const rango = data.rango === 'tendero' ? 'Tendero' : 'Seguridad';
+            const rangoEmoji = data.rango === 'tendero' ? '🛒' : '🛡️';
+            
+            // Crear embed para Discord
+            const embed = {
+                title: `${rangoEmoji} NUEVA SOLICITUD - ${rango.toUpperCase()}`,
+                color: data.rango === 'tendero' ? 0xFF0040 : 0x0066FF,
+                timestamp: new Date().toISOString(),
+                fields: [
+                    {
+                        name: '📋 INFORMACIÓN IC',
+                        value: '═══════════════════════',
+                        inline: false
+                    },
+                    {
+                        name: '👤 Datos Personales',
+                        value: `**Nombre:** ${data.nombre_completo}\n**Edad:** ${data.edad}\n**Teléfono:** ${data.telefono}\n**Rango:** ${rango}`,
+                        inline: false
+                    },
+                    {
+                        name: '💭 ¿Por qué quieres trabajar en Badulaque Groove?',
+                        value: data.pregunta_1.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    },
+                    {
+                        name: '💼 ¿Qué experiencia previa tienes?',
+                        value: data.pregunta_2.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    },
+                    {
+                        name: '⚖️ ¿Cómo manejarías un conflicto?',
+                        value: data.pregunta_3.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    }
+                ]
+            };
+
+            // Agregar casos prácticos según el rango
+            if (data.rango === 'tendero' && data.caso_tendero_1) {
+                embed.fields.push(
+                    {
+                        name: '📦 CASOS PRÁCTICOS - TENDERO',
+                        value: '═══════════════════════',
+                        inline: false
+                    },
+                    {
+                        name: '🔴 Cliente Insatisfecho',
+                        value: data.caso_tendero_1.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    },
+                    {
+                        name: '🔴 Robo en la Tienda',
+                        value: data.caso_tendero_2.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    },
+                    {
+                        name: '🔴 Gestión de Inventario',
+                        value: data.caso_tendero_3.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    }
+                );
+            }
+
+            if (data.rango === 'seguridad' && data.caso_seguridad_1) {
+                embed.fields.push(
+                    {
+                        name: '🛡️ CASOS PRÁCTICOS - SEGURIDAD',
+                        value: '═══════════════════════',
+                        inline: false
+                    },
+                    {
+                        name: '🔵 Altercado entre Clientes',
+                        value: data.caso_seguridad_1.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    },
+                    {
+                        name: '🔵 Persona Sospechosa',
+                        value: data.caso_seguridad_2.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    },
+                    {
+                        name: '🔵 Emergencia Médica',
+                        value: data.caso_seguridad_3.substring(0, 1024) || 'Sin respuesta',
+                        inline: false
+                    }
+                );
+            }
+
+            // Agregar información OOC
+            embed.fields.push(
+                {
+                    name: '🎮 INFORMACIÓN OOC',
+                    value: '═══════════════════════',
+                    inline: false
+                },
+                {
+                    name: '💬 Discord',
+                    value: data.discord,
+                    inline: true
+                },
+                {
+                    name: '🎂 Edad Real',
+                    value: data.edad_real,
+                    inline: true
+                },
+                {
+                    name: '🌍 Nacionalidad',
+                    value: data.nacionalidad,
+                    inline: true
+                },
+                {
+                    name: '⏱️ Tiempo en Servidor',
+                    value: data.tiempo_servidor,
+                    inline: true
+                },
+                {
+                    name: '📅 Fecha de Solicitud',
+                    value: data.fecha_solicitud,
+                    inline: true
+                },
+                {
+                    name: '📊 Disponibilidad',
+                    value: data.disponibilidad.substring(0, 1024),
+                    inline: false
+                }
+            );
+
+            // Enviar a Discord
+            try {
+                const button = e.target.querySelector('button[type="submit"]');
+                button.disabled = true;
+                button.textContent = '📤 Enviando...';
+                button.style.opacity = '0.6';
+
+                console.log('Enviando a Discord...', embed);
+
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'Badulaque Groove Currículums',
+                        avatar_url: 'https://cdn.discordapp.com/embed/avatars/0.png',
+                        embeds: [embed]
+                    })
+                });
+
+                console.log('Respuesta:', response.status);
+
+                if (response.ok || response.status === 204) {
+                    alert('✅ ¡Currículum enviado exitosamente a Discord! Recibirás respuesta pronto.');
+                    e.target.reset();
+                    document.querySelector('input[name="fecha_solicitud"]').valueAsDate = new Date();
+                    button.style.opacity = '1';
+                } else {
+                    const errorText = await response.text();
+                    console.error('Error response:', errorText);
+                    throw new Error(`Error ${response.status}: ${errorText}`);
+                }
+                
+                button.disabled = false;
+                button.textContent = '📤 Enviar Currículum';
+            } catch (error) {
+                console.error('Error completo:', error);
+                alert('❌ Error al enviar: ' + error.message + '\n\nPor favor, copia tu información y contacta con un administrador.');
+                const button = e.target.querySelector('button[type="submit"]');
+                button.disabled = false;
+                button.textContent = '📤 Enviar Currículum';
+                button.style.opacity = '1';
+            }
+        });
+    </script>
+</body>
+</html>
